@@ -1,3 +1,4 @@
+
 import os
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -58,9 +59,13 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
 bearer_scheme = HTTPBearer()
 
+# CORS: Allow local development and deployed frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://campusconnect-1-iffd.onrender.com",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
